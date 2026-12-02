@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0}[hidden]{display:none!important}</style>
+<title>Speaking Lesson Live</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, study notebook
+   IDEA the pastel lesson workbook, this time a speaking coach: goals, a story map and a live connector counter
+   PICTURE three goal meters (connectors, words per answer, complete answers) at the top; a four-step story map in activity 3
+   COLOUR white ground, blush pink band, lavender and mint cards, ink #3b3355, berry accent
+   TYPE Poppins 700 + Poppins
+   LAYOUT one column of activity cards with timers; two inner columns on laptop, one on phone */
+:root{color-scheme:light;--bg:#ffffff;--ink:#3b3355;--soft:#6d6585;--card:#ffffff;--line:#e2dcec;--pink:#fbd9e1;--lav:#e9e2fb;--mint:#d9f2e6;--yel:#fff4c7;--sky:#dcecfd;--acc:#d4577e;--ok:#2f9a6a;--bad:#c8455f;--okbg:#e3f6ec;--badbg:#fde6ea}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:18px/1.55 Poppins,system-ui,sans-serif;margin:0;overflow-x:clip}
+.wrap{max-width:980px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header{background:#fff;border-bottom:4px solid var(--pink);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px);padding-bottom:18px}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 4px}
+.sub{color:var(--soft);margin:0 0 14px}
+.top{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.pill{font-weight:600;font-size:14px;border:1.5px solid var(--line);border-radius:999px;padding:6px 14px}
+#save{font-size:13px;color:var(--soft);margin-left:auto}
+main{padding-block:18px 60px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px 18px;margin:16px 0}
+.hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.num{width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;display:grid;place-items:center;flex:none}
+h2{font-size:21px;margin:0;flex:1 1 220px}
+h3{font-size:16px;margin:14px 0 6px}
+.timer{display:flex;align-items:center;gap:6px;font-size:14px;font-variant-numeric:tabular-nums;background:var(--lav);border-radius:999px;padding:3px 4px 3px 12px;white-space:nowrap}
+.timer.run{background:var(--mint)}.timer.over{background:var(--pink)}
+.timer button{border:0;background:var(--card);color:var(--ink);border-radius:999px;width:32px;height:32px;cursor:pointer;font-size:14px}
+.bar{height:4px;background:var(--line);border-radius:4px;overflow:hidden;margin:-2px 0 10px}.bar i{display:block;height:100%;width:0;background:var(--ok)}
+.bar.over i{background:var(--bad)}
+.box{border-radius:14px;padding:10px 14px;margin:8px 0}
+.pink{background:var(--pink)}.lav{background:var(--lav)}.mint{background:var(--mint)}.yel{background:var(--yel)}.sky{background:var(--sky)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:640px){.g2{grid-template-columns:minmax(0,1fr)}}
+.it{font-style:italic}.small{font-size:14px;color:var(--soft)}
+select,textarea{font:16px Poppins,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:5px 8px}
+textarea{width:100%;min-height:70px;resize:vertical}
+textarea.long{min-height:200px}
+.ok{border-color:var(--ok)!important;background:var(--okbg)!important}
+.bad{border-color:var(--bad)!important;background:var(--badbg)!important}
+ol.q{padding-left:22px;margin:6px 0}ol.q li{margin:8px 0}
+.mc{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.mc button{font:15px Poppins,sans-serif;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:6px 10px;cursor:pointer;min-height:40px}
+.mc button.sel{border-color:var(--ink);background:var(--ink);color:#fff;font-weight:600}
+.mc.ok button.sel{background:var(--ok);border-color:var(--ok)}.mc.bad button.sel{background:var(--bad);border-color:var(--bad)}
+.mc.ok,.mc.bad{border-radius:12px;padding:3px}
+#alarm{position:fixed;left:50%;top:calc(16px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:9;background:var(--acc);color:#fff;font-weight:600;border-radius:16px;padding:12px 16px;box-shadow:0 6px 24px rgba(59,51,85,.25);display:flex;gap:12px;align-items:center;max-width:calc(100% - 32px)}
+#alarm button{font:600 14px Poppins,sans-serif;border:0;border-radius:999px;padding:8px 14px;background:#fff;color:var(--acc);cursor:pointer}
+@media(prefers-reduced-motion:no-preference){#alarm{animation:pop .4s ease 3}}@keyframes pop{50%{transform:translateX(-50%) scale(1.06)}}
+.chkrow{display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.chk{font:600 14px Poppins,sans-serif;border:0;border-radius:999px;padding:8px 16px;background:var(--ink);color:var(--bg);cursor:pointer;min-height:40px}
+.score{font-weight:600}
+details{margin-top:8px}summary{cursor:pointer;font-weight:600;color:var(--acc)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{background:var(--lav);text-align:left;padding:6px 8px}td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.ipa{white-space:nowrap;color:var(--soft)}
+label.cb{display:flex;gap:8px;align-items:flex-start;margin:4px 0}
+label.cb input{width:20px;height:20px;margin-top:3px;flex:none}
+.wc{font-size:14px;color:var(--soft)}.wc b{color:var(--ink)}.wc .hit{color:var(--ok)}
+.times td:nth-child(n+2){white-space:nowrap;font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+.done{font:600 14px Poppins,sans-serif;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer;min-height:40px;white-space:nowrap}
+.isdone{border-color:var(--ok);background:#f4fbf7}
+.isdone .done{background:var(--ok);border-color:var(--ok);color:#fff}
+/* goal meters */
+.goals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+@media(max-width:700px){.goals{grid-template-columns:minmax(0,1fr)}}
+.goal{border-radius:16px;padding:12px 14px}
+.goal b{display:block;font-size:15px}
+.goal .big{font-size:30px;font-weight:700;line-height:1.1;letter-spacing:-.02em;white-space:nowrap}
+.goal .big span{font-size:15px;font-weight:600;color:var(--soft)}
+.meter{position:relative;height:12px;background:#fff;border-radius:6px;margin:8px 0 4px}
+.meter i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:var(--ink)}
+.meter s{position:absolute;top:-4px;bottom:-4px;width:3px;border-radius:2px;background:var(--acc)}
+.goal .small{font-size:13px}
+/* story map */
+.map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:8px 0}
+@media(max-width:760px){.map{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.map{grid-template-columns:minmax(0,1fr)}}
+.step{border-radius:14px;padding:10px 12px;font-size:15px}
+.step .n{font-weight:700;font-size:13px;color:var(--soft)}
+.step b{display:block;font-size:16px}
+.tl{position:relative;height:64px;margin:6px 4px 14px}
+.tl .ax{position:absolute;left:0;right:0;top:30px;height:3px;background:var(--ink);border-radius:2px}
+.tl .pt{position:absolute;top:22px;transform:translateX(-50%);text-align:center;font-size:13px;white-space:nowrap}
+.tl .pt i{display:block;width:18px;height:18px;border-radius:50%;margin:0 auto 4px;border:3px solid #fff;box-shadow:0 0 0 2px var(--ink)}
+.tl .pt.up{top:-2px}.tl .pt.up i{margin:4px auto 0}
+/* tally */
+.tally{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.tally button{font:15px Poppins,sans-serif;display:flex;justify-content:space-between;align-items:center;gap:8px;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:8px 12px;cursor:pointer;min-height:44px}
+.tally button b{background:var(--lav);border-radius:999px;min-width:30px;padding:0 8px;text-align:center;font-variant-numeric:tabular-nums}
+.tally button.used b{background:var(--mint)}
+.mini{font:600 13px Poppins,sans-serif;border:1.5px solid var(--line);background:#fff;color:var(--soft);border-radius:999px;padding:5px 12px;cursor:pointer}
+.qs li{margin:5px 0}
+
+body.dock main{margin-right:min(360px,34vw)}
+body.dock header .wrap{max-width:none;padding-right:calc(min(360px,34vw) + 16px)}
+#dash{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1.5px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.mt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding-block:8px}
+@media(max-width:700px){.mt{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.m{border-radius:14px;padding:6px 12px}.m b{font-size:13px;display:block}.m .v{font-size:26px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}.m .v span{font-size:13px;font-weight:600;color:var(--soft)}.m .l{font-size:13px;color:var(--soft)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chips a{font:600 14px Poppins,sans-serif;text-decoration:none;color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:6px 14px}
+.chips a.cur{background:var(--ink);color:#fff}
+#panel{position:fixed;top:0;right:0;bottom:0;width:min(360px,34vw);background:#fff;border-left:1.5px solid var(--line);z-index:6;overflow-y:auto;padding:14px 14px 40px;display:none}
+body.dock #panel{display:block}
+#pbtn{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:7;font:600 15px Poppins,sans-serif;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:12px 18px;cursor:pointer}
+@media(max-width:900px){body.dock main{margin-right:0}body.dock header .wrap{padding-right:16px}#panel{width:min(100%,380px);box-shadow:0 0 30px rgba(59,51,85,.3)}}
+.ctr{display:flex;gap:6px;margin:4px 0}
+.ctr .p{flex:1;font:15px Poppins,sans-serif;display:flex;justify-content:space-between;align-items:center;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:8px 12px;cursor:pointer;min-height:46px}
+.ctr .p b{background:var(--lav);border-radius:999px;min-width:32px;padding:0 8px;text-align:center;font-variant-numeric:tabular-nums}
+.ctr .p.used b{background:var(--mint)}
+.ctr .n{width:44px;border:1.5px solid var(--line);background:#fff;color:var(--soft);border-radius:12px;cursor:pointer;font-size:18px}
+#panel h3{margin:14px 0 4px;font-size:15px}
+.qk{display:flex;gap:5px;flex-wrap:wrap}.qk button,#panel .act{font:600 15px Poppins,sans-serif;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:8px 12px;cursor:pointer;min-height:42px}
+.qk button.sel{background:var(--ink);color:#fff}
+#panel input[type=number]{width:80px;font:16px Poppins;border:1.5px solid var(--line);border-radius:10px;padding:6px}
+.tn{margin-top:8px}.tn summary{font-size:15px}
+.tn .box{font-size:15px}
+.ans{display:none}.show .ans{display:block}
+#sum{white-space:pre-wrap;font-size:15px}
+</style>
+
+<header><div class="wrap">
+<h1>A Day I’ll Never Forget</h1>
+<p class="sub">Speaking lesson · project this page and scroll. Taps on the right update Giulia’s three goals live. Timers, answers and notes are saved.</p>
+<div class="chips" id="chips"></div><p class="small" style="margin:8px 0 0"><span id="cnt"></span> · <span id="save">Not saved yet</span></p>
+</div>
+<div id="dash"><div class="wrap"><div class="mt">
+ <div class="m lav"><b>🔗 Connectors per 100 words</b><div class="v" id="m1">–</div><div class="l" id="l1">goal 8+ (start 5)</div></div>
+ <div class="m mint"><b>💬 Words per answer</b><div class="v" id="m2">–</div><div class="l" id="l2">goal 15+ (start 9)</div></div>
+ <div class="m pink"><b>✅ Complete answers</b><div class="v" id="m3">–</div><div class="l" id="l3">keep 60%+</div></div>
+ <div class="m yel"><b>⏪ Past perfect used</b><div class="v" id="m4">0</div><div class="l" id="l4">goal 5+ in the story</div></div>
+</div></div></div></header>
+<aside id="panel"><b style="font-size:17px">🎛️ Teacher counters</b>
+<h3>1 · Log each answer</h3><div class="small">Words in her turn (about), then ✓ if it had reason + detail.</div>
+<div class="qk" id="wq"></div>
+<div class="chkrow"><input type="number" id="wn" min="1" max="300" placeholder="words"><button class="act" id="addT">+ Complete ✓</button><button class="act" id="addF">+ Short ✗</button></div>
+<div class="small" id="tlog"></div>
+<h3>2 · Connectors used</h3><div id="cc"></div>
+<h3>3 · Past perfect used</h3><div class="ctr"><button class="p" data-c="pp"><span>I had… / hadn’t… / had been…</span><b>0</b></button><button class="n" data-u="pp" aria-label="minus one">−</button></div>
+<h3>4 · Conversation phrases</h3><div id="ph"></div>
+<div class="chkrow"><button class="act" id="undo">↶ Undo last</button><button class="act" id="resetAll">Reset all</button></div>
+</aside>
+<button id="pbtn">🎛️ Counters</button>
+
+<div id="alarm" role="alert" hidden><span id="alarmTxt"></span><button id="alarmOk">OK</button></div>
+<main class="wrap">
+
+<div id="stages"></div>
+<section class="card" data-sec="s1" data-min="5" data-t="Warm-up"><div class="hd"><span class="num">1</span><h2>Warm-up: how was your week?</h2></div><details class="tn"><summary>👩‍🏫 Teacher notes</summary><div class="box mint"><b>🎯 Aims</b> · Speaking only, no new vocabulary: Giulia finds it hard to manage a conversation while also learning words. Her speaking report: connectors 5 per 100 words (goal 8+), 9 words per answer (goal 15+), 60% complete answers (keep). She knows the past perfect but almost never uses it when she speaks. Cambridge B2 First Speaking, Parts 1 and 4. Correct in the chat, not mid-sentence.<br><b>⚠️ Her recurring mistakes</b> · present instead of past (<i>we stay</i>), no past perfect, missing subject (<i>Was horrible</i> → <i>It was</i>), <i>caused</i> → <i>because</i>, <i>actually</i> used for “now”, long chains with <i>and after… so… maybe</i>, 3rd person <i>she have</i>.</div></details>
+<div class="g2"><div class="box yel"><b>🎙️ Two minutes, two connectors</b><br>The teacher asks about your week. Answer in at least three sentences and use two connectors from activity 2. No “and after… so… maybe” chains: short sentences joined by the right word.</div>
+<div class="box sky"><b>🎯 Today you practise</b><br>1 joining ideas with 10 connectors<br>2 telling a story with the past perfect<br>3 longer answers: answer + reason + example + conclusion<br>4 keeping a conversation going when you’re stuck</div></div>
+</section>
+
+<section class="card" data-sec="s2" data-min="10" data-t="Connectors"><div class="hd"><span class="num">2</span><h2>Ten connectors that make you sound fluent</h2></div><details class="tn"><summary>👩‍🏫 Teacher notes · exercise A answers and “Join it!” pairs</summary><div class="box mint"><b>A:</b> 1 but · 2 because · 3 so · 4 Although · 5 However · 6 In fact · 7 As a result · 8 actually · 9 Besides · 10 On the other hand<br><b>Join it! pairs (say the pair + connector):</b> 1 I was tired · I went out (although) · 2 I missed the bus · I was late (so) · 3 The fever went down · I still felt weak (however) · 4 I didn’t want to go · it was raining (besides) · 5 The flat was small · the view was amazing (on the other hand) · 6 I didn’t sleep · I couldn’t focus in class (as a result)<br><b>Models:</b> 1 Although I was tired, I went out. · 2 I missed the bus, so I was late. · 3 The fever went down. However, I still felt weak. · 4 I didn’t want to go. Besides, it was raining. · 5 The flat was small. On the other hand, the view was amazing. · 6 I didn’t sleep. As a result, I couldn’t focus in class.<br><b>Drill:</b> /ð/ in although, the other · /h/ in however · actually = 4 beats.</div></details>
+<div class="scroll"><table><tr><th>Connector</th><th>Say it</th><th>Job</th><th>Italiano</th><th>Example</th></tr><tbody id="conTab"></tbody></table></div>
+<div class="g2"><div class="box pink"><b>⚠️ Traps</b><br><b>actually</b> = in realtà, ≠ attualmente (= <i>at the moment, currently</i>)<br><b>besides</b> = inoltre · <b>beside</b> = accanto a<br><b>because</b>, never <i>caused</i><br><b>However,</b> starts a new sentence, with a comma<br><b>although</b> + subject + verb (<i>although I was tired</i>)</div>
+<div class="box lav"><b>🗣️ Say it right</b><br>although /ɔːlˈðəʊ/ and on the <b>other</b> hand: tongue between the teeth for /ð/, not a <i>d</i>.<br><b>h</b>owever, <b>h</b>and: breathe out the <i>h</i>, don’t drop it.<br>actually /ˈæk-tʃu-ə-li/: four beats, stress on the first.<br>because /bɪˈkɒz/: a short, weak <i>bi-</i>.</div></div>
+<div class="ex" data-ex="A"><h3>A · The day I got flu: choose the connector</h3><ol class="q" id="Alist"></ol></div>
+<div class="box mint"><b>🔁 B · Join it!</b> (with the teacher, out loud)<br>The teacher says two ideas and a connector; you say one smooth sentence. Then make three true sentences about your week, each with a different connector.</div>
+</section>
+
+<section class="card" data-sec="s3" data-min="15" data-t="Guided story"><div class="hd"><span class="num">3</span><h2>Guided story: a day I’ll never forget</h2></div><details class="tn"><summary>👩‍🏫 Teacher notes · timing, answers, follow-ups</summary><div class="box mint"><b>15':</b> exercise C (2') · she tells her story (3', no interruptions) · your follow-ups (4') · 3 corrections in the chat · she tells it again (2') with the corrections and 3 more connectors · tap past perfect and connectors in the panel.<br><b>C:</b> 1 was studying · 2 had been feeling · 3 hadn’t told · 4 was spinning · 5 called · 6 was already lying · 7 had eaten · 8 had skipped · 9 made<br><b>Follow-ups:</b> Why? · What happened next? · How did you feel? · What had happened before that? · Can you give me an example? · What would you do differently now?</div></details>
+<div class="tl" aria-hidden="true"><div class="ax"></div>
+ <div class="pt up" style="left:14%"><span>I <b>had</b> already <b>…</b></span><i style="background:var(--acc)"></i></div>
+ <div class="pt" style="left:48%"><i style="background:var(--lav)"></i><span>I <b>was</b> …<b>ing</b></span></div>
+ <div class="pt up" style="left:66%"><span><b>when I got there</b></span><i style="background:var(--ink)"></i></div>
+ <div class="pt" style="left:88%"><i style="background:var(--mint)"></i><span><b>so</b> / as a result…</span></div></div>
+<div class="map">
+ <div class="step lav"><span class="n">1 · SET THE SCENE</span><b>past continuous</b><i>It was a Saturday night. I was studying when…</i></div>
+ <div class="step pink"><span class="n">2 · GO BACK</span><b>past perfect</b><i>I had already… · I hadn’t… · I’d been feeling… for days</i></div>
+ <div class="step sky"><span class="n">3 · WHAT HAPPENED</span><b>past simple</b><i>When I got there, … · Then… · Suddenly…</i></div>
+ <div class="step mint"><span class="n">4 · SO WHAT?</span><b>result + feeling</b><i>so… · As a result… · In the end… · Since then I’ve…</i></div>
+</div>
+<div class="ex" data-ex="C"><h3>C · Model story: choose the right tense</h3><div class="box" style="border:1.5px solid var(--line);line-height:2.1" id="Cstory"></div></div>
+<h3>📝 Your story planner (keywords only, not sentences!)</h3>
+<p class="small">Ideas: the day I got ill far from home · a day you got great (or bad) news · my first day at my new university · a trip that went wrong · the best day of this year.</p>
+<div class="g2">
+ <div><b>1 Scene</b> (where, when, what were you doing?)<textarea data-k="pl1"></textarea></div>
+ <div><b>2 Go back</b> (what had happened before?)<textarea data-k="pl2"></textarea></div>
+ <div><b>3 What happened</b> (when I got there…)<textarea data-k="pl3"></textarea></div>
+ <div><b>4 So what?</b> (result, feeling, what changed)<textarea data-k="pl4"></textarea></div>
+</div>
+<div class="box yel"><b>🎙️ Tell it, then tell it better</b><br><b>Round 1 (3'):</b> tell your story to the teacher without stopping. <b>Follow-ups (4'):</b> the teacher asks questions. <b>Round 2 (2'):</b> tell it again, faster, with the corrections and three more connectors. Words to reuse: <i>the room was spinning · take a turn for the worse · I ached all over · achy and shivery · be laid up · wiped out · be over the worst · on the mend · back on my feet · recovery</i>.</div>
+</section>
+
+<section class="card" data-sec="s4" data-min="20" data-t="Free conversation"><div class="hd"><span class="num">4</span><h2>Free conversation: say more</h2></div><details class="tn"><summary>👩‍🏫 Teacher notes · model answer and how to run it</summary><div class="box mint"><b>D model:</b> “No, not really, because the days are short and I’m always cold. For example, last January I came down with flu twice. However, I actually love Christmas.”<br>Ask Part 1 questions first, then Part 4. Always follow up. If she gets stuck, point at the “When you get stuck” phrases instead of helping in Italian. Log every answer in the panel (words + complete or short) and tap each connector as she uses it. Goal: all ten at least once, 20+ in total.</div></details>
+<div class="g2"><div class="box mint"><b>✨ The 4-part answer</b><br><b>Answer</b> + <b>Reason</b> (because…) + <b>Example</b> (For example, last year…) + <b>Conclusion</b> (So… / That’s why…)<br><span class="small">9 words:</span> <i>“I prefer waiting, because I don’t like doctors.”</i><br><span class="small">40+ words:</span> <i>“Honestly, I usually wait, because most colds go away on their own. For example, last winter I just stayed in bed for three days. However, if it took a turn for the worse, I’d see a doctor straight away.”</i></div>
+<div class="ex" data-ex="D"><b>D · Grow the answer</b><p class="small">Make each answer 15+ words with at least 2 connectors. The counter works live.</p><div id="Dlist"></div></div></div>
+<h3>🧰 When you get stuck: phrases to manage the conversation</h3>
+<div class="g2">
+ <div class="box lav"><b>⏳ Buying time</b><br>Let me think… · That’s a good question. · How can I put it? · It’s hard to say, but… · Well, to be honest…</div>
+ <div class="box sky"><b>🔄 Rephrasing / no word</b><br>What I mean is… · In other words… · Let me put it another way. · It’s a kind of… · It’s something you use to… · I can’t remember the word, but…</div>
+ <div class="box pink"><b>🙋 Asking to repeat</b><br>Sorry, could you say that again? · What do you mean by…? · Do you mean…? · Sorry, I didn’t catch that. · Could you speak a bit more slowly?</div>
+ <div class="box yel"><b>🏓 Keeping it going</b><br>What about you? · Have you ever…? · That reminds me of… · Anyway, as I was saying… · I see what you mean, but…</div>
+</div>
+<div class="g2">
+ <div class="box" style="border:1.5px solid var(--line)"><b>💬 Questions: about you</b><ol class="qs"><li>Tell me about a day you’ll never forget.</li><li>What’s the best day you’ve had this year? Why?</li><li>Do you remember your first day at your new university?</li><li>Have you ever been ill while you were away from home?</li><li>When did you last feel really proud of yourself?</li></ol></div>
+ <div class="box" style="border:1.5px solid var(--line)"><b>🗣️ Questions: discussion</b><ol class="qs"><li>Why do we remember some days better than others?</li><li>Is it better to plan a special day or let it just happen?</li><li>Do bad experiences teach us more than good ones?</li><li>Is it better to rest or to keep busy when you feel out of sorts?</li><li>Do people share too much about their lives online?</li><li>Should people go to work or university when they’re ill?</li></ol></div>
+</div>
+
+<h3>📝 Corrections and better sentences (teacher)</h3><textarea class="long" data-k="notes" placeholder="Giulia’s sentence → better sentence…"></textarea>
+</section>
+
+<section class="card" data-sec="s5" data-min="5" data-t="Wrap-up"><div class="hd"><span class="num">5</span><h2>Wrap-up and homework</h2></div><details class="tn"><summary>👩‍🏫 Teacher notes</summary><div class="box mint">Read the results box below with her, choose her best and worst moment, set the homework. Correct the article in the next lesson (B2 First Writing Part 2).</div></details>
+<div class="g2"><div class="box yel"><b>✅ Today I…</b><div id="selfCheck"></div></div>
+<div class="box sky"><b>🏠 Homework</b><br>1 <b>Voice message (2')</b> to the teacher: tell your story again, from memory.<br>2 <b>Article (B2 First Writing Part 2, 140–190 words):</b><br><i>“A day I’ll never forget. We’re looking for articles about a day you will always remember. What happened? Why was it so special? The best articles will be published on our website.”</i></div></div>
+<h3>📊 Results today</h3><div class="box lav" id="sum"></div>
+</section>
+
+<div class="card"><h2>⏱️ How long did each activity take?</h2><div class="scroll"><table class="times" id="times"></table></div></div>
+</main>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S={a:{},chk:{},time:{},done:{},cnt:{},turns:[],hist:[],ts:0};
+/* ---- content ---- */
+const CON=[['because','/bɪˈkɒz/','reason','perché','I couldn’t eat anything because I had an upset stomach.'],['but','/bʌt/','contrast','ma','I felt dizzy, but I went to university anyway.'],['so','/səʊ/','result','quindi','The room was spinning, so I sat down on the floor.'],['however','/haʊˈevə/','contrast (new sentence)','tuttavia, però','I felt a bit better in the morning. However, by the evening I had a temperature again.'],['although','/ɔːlˈðəʊ/','contrast (same sentence)','anche se','Although I felt awful, I didn’t want to bother anyone.'],['besides','/bɪˈsaɪdz/','one more reason','inoltre, e poi','I didn’t feel like going out. Besides, I had an exam the next day.'],['on the other hand','/ɒn ði ˈʌðə hænd/','the other side','d’altra parte','Staying at home was boring. On the other hand, I caught up on my favourite series.'],['as a result','/əz ə rɪˈzʌlt/','result (stronger)','di conseguenza','I had ignored the symptoms for days. As a result, things took a turn for the worse.'],['in fact','/ɪn ˈfækt/','a stronger detail','anzi, infatti','It wasn’t just a cold. In fact, I was laid up for a week.'],['actually','/ˈæktʃuəli/','surprise / correction','in realtà','I thought it would be awful, but it was actually quite funny.']];
+$('#conTab').innerHTML=CON.map(r=>`<tr><td><b>${r[0]}</b></td><td class="ipa">${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td class="it">${r[4]}</td></tr>`).join('');
+const A=[['I had been feeling dizzy all morning, ___ I didn’t say anything.',['but','so','because'],0],['I didn’t want to call the doctor ___ I thought it was nothing.',['however','because','so'],1],['When I stood up, the room was spinning, ___ my flatmate made me lie down.',['although','besides','so'],2],['___ it was only 8 p.m., I went straight to bed.',['Although','However','Because'],0],['The fever went down in the morning. ___, by the evening I felt awful again.',['Because','However','So'],1],['It wasn’t just a bad cold. ___, it was flu.',['Besides','Although','In fact'],2],['I had skipped meals for two days. ___, I felt really weak.',['As a result','On the other hand','Actually'],0],['I thought my flatmate would be annoyed, but she was ___ really sweet.',['besides','actually','however'],1],['I didn’t want to go out. ___, I had an exam the next morning.',['Although','So','Besides'],2],['Being laid up was boring. ___, I finally got some sleep!',['As a result','On the other hand','Because'],1]];
+$('#Alist').innerHTML=A.map((q,i)=>`<li>${esc(q[0])}<div class="mc" data-k="A${i}" data-a="${q[2]}">${q[1].map((o,j)=>`<button data-v="${j}">${o}</button>`).join('')}</div></li>`).join('');
+const sel=(k,a,opts)=>`<select data-k="${k}" data-a="${esc(a)}"><option></option>${opts.map(o=>`<option>${esc(o)}</option>`).join('')}</select>`;
+const C=[['was studying','studied','had studied'],['had been feeling','feel','was feeling'],['hadn’t told','didn’t tell','haven’t told'],['was spinning','had spun','spins'],['called','had called','was calling'],['was already lying','already lay','am already lying'],['had eaten','ate','was eating'],['had skipped','skipped','was skipping'],['made','had made','was making']];
+const sh=(o,i)=>{const r=[...o];for(let n=0;n<i%3;n++)r.push(r.shift());return r};
+const Ct=['It was a Saturday night and I ',' for an exam when I suddenly felt dizzy. I ',' out of sorts all week, but I ',' anyone. When I stood up, the room ',', so my flatmate ',' my mum. When she answered, I ',' on the sofa. My mum asked if I ',' anything. I hadn’t: I ',' meals for two days! As a result, she ',' me eat a huge bowl of pasta. I’ll never forget it.'];
+$('#Cstory').innerHTML=Ct.map((t,i)=>esc(t)+(C[i]?sel('C'+i,C[i][0],sh(C[i],i+1)):'')).join('');
+const D=['Do you like winter? → “No, I don’t.”','What did you do last weekend? → “I studied.”','Is it hard to be ill far from home? → “Yes, very hard.”'];
+$('#Dlist').innerHTML=D.map((t,i)=>`<p style="margin:8px 0 2px">${i+1}. ${esc(t)}</p><textarea data-k="D${i}" data-grow="15" style="min-height:60px"></textarea><div class="wc" data-wc="D${i}"></div>`).join('');
+const SC=['I used at least 6 different connectors','I used the past perfect at least 3 times','I told my story twice, better the second time','I used a phrase to buy time instead of going silent or using Italian','Most of my answers had a reason and an example'];
+$('#selfCheck').innerHTML=SC.map((t,i)=>`<label class="cb"><input type="checkbox" data-k="sc${i}">${t}</label>`).join('');
+/* ---- counting connectors ---- */
+const RX=CON.map(c=>new RegExp('\\b'+c[0].replace(/ /g,'\\s+')+'\\b','gi'));
+const conCount=t=>RX.reduce((n,r)=>n+((t.match(r)||[]).length),0);
+function wc(){$$('[data-wc]').forEach(d=>{const t=(S.a[d.dataset.wc]||'').trim(),n=t?t.split(/\s+/).length:0,c=conCount(t),g=+($(`[data-k="${d.dataset.wc}"]`).dataset.grow||0),per=n?Math.round(c/n*1000)/10:0;
+ d.innerHTML=`<b class="${g&&n>=g?'hit':''}">${n} words</b>`+(d.dataset.range?` · target ${d.dataset.range.replace('-','–')}`:` · target ${g}+`)+` · <b class="${c>=2?'hit':''}">${c} connectors</b>`+(n>=40?` · ${per} per 100 words`:'')})}
+/* ---- counters ---- */
+const PH=['Buying time (Let me think…)','Rephrasing (What I mean is…)','Asking to repeat (Sorry, could you…)','Keeping it going (What about you?)'];
+$('#cc').innerHTML=CON.map((c,i)=>`<div class="ctr"><button class="p" data-c="c${i}"><span>${c[0]}</span><b>0</b></button><button class="n" data-u="c${i}" aria-label="minus one">−</button></div>`).join('');
+$('#ph').innerHTML=PH.map((c,i)=>`<div class="ctr"><button class="p" data-c="h${i}"><span>${c}</span><b>0</b></button><button class="n" data-u="h${i}" aria-label="minus one">−</button></div>`).join('');
+$('#wq').innerHTML=[5,8,12,15,20,30,40].map(n=>`<button data-w="${n}">${n}</button>`).join('');
+let pend=0;
+$('#wq').onclick=e=>{const b=e.target.closest('button');if(!b)return;pend=+b.dataset.w;$('#wn').value=pend;$$('#wq button').forEach(x=>x.classList.toggle('sel',x===b))};
+const lvl=(v,a)=>v<a[0]?'basic':v<a[1]?'good':v<a[2]?'solid':'excellent';
+function addT(ok){const w=+$('#wn').value;if(!w)return;S.turns.push({w,ok});S.hist.push('t');pend=0;$('#wn').value='';$$('#wq button').forEach(x=>x.classList.remove('sel'));paintC();save()}
+$('#addT').onclick=()=>addT(true);$('#addF').onclick=()=>addT(false);
+document.addEventListener('click',e=>{const p=e.target.closest('[data-c]'),u=e.target.closest('[data-u]');
+ if(p){const k=p.dataset.c;S.cnt[k]=(S.cnt[k]||0)+1;S.hist.push(k);paintC();save()}
+ if(u){const k=u.dataset.u;if(S.cnt[k]>0){S.cnt[k]--;paintC();save()}}});
+$('#undo').onclick=()=>{const k=S.hist.pop();if(!k)return;if(k==='t')S.turns.pop();else if(S.cnt[k]>0)S.cnt[k]--;paintC();save()};
+$('#resetAll').onclick=()=>{if($('#resetAll').dataset.arm){S.cnt={};S.turns=[];S.hist=[];$('#resetAll').textContent='Reset all';delete $('#resetAll').dataset.arm;paintC();save()}else{$('#resetAll').dataset.arm=1;$('#resetAll').textContent='Tap again to confirm';setTimeout(()=>{delete $('#resetAll').dataset.arm;$('#resetAll').textContent='Reset all'},3000)}};
+function paintC(){S.cnt=S.cnt||{};S.turns=S.turns||[];S.hist=S.hist||[];
+ $$('[data-c]').forEach(b=>{const n=S.cnt[b.dataset.c]||0;b.lastChild.textContent=n;b.classList.toggle('used',n>0)});
+ const cn=CON.reduce((s,_,i)=>s+(S.cnt['c'+i]||0),0),kinds=CON.filter((_,i)=>S.cnt['c'+i]).length,W=S.turns.reduce((s,x)=>s+x.w,0),T=S.turns.length,ok=S.turns.filter(x=>x.ok).length,pp=S.cnt.pp||0,ph=PH.reduce((s,_,i)=>s+(S.cnt['h'+i]||0),0);
+ const per=W?cn/W*100:null,avg=T?W/T:null,pc=T?ok/T*100:null;
+ $('#m1').innerHTML=per==null?'–':`${per.toFixed(1)} <span>${lvl(per,[4,6,8])}</span>`;
+ $('#m2').innerHTML=avg==null?'–':`${avg.toFixed(1)} <span>${lvl(avg,[6,12,15])}</span>`;
+ $('#m3').innerHTML=pc==null?'–':`${Math.round(pc)}% <span>${ok}/${T}</span>`;
+ $('#m4').textContent=pp;
+ $('#tlog').textContent=T?`${T} answers logged · ${W} words`:'No answers logged yet.';
+ $('#sum').textContent=`Connectors: ${cn} in ${W} words → ${per==null?'–':per.toFixed(1)} per 100 (start 5, goal 8+) · ${kinds}/10 different\nWords per answer: ${avg==null?'–':avg.toFixed(1)} over ${T} answers (start 9, goal 15+)\nComplete answers: ${pc==null?'–':Math.round(pc)+'%'} (keep 60%+)\nPast perfect used: ${pp} times\nConversation phrases used: ${ph}`}
+/* ---- checking ---- */
+const norm=s=>String(s||'').toLowerCase().replace(/[’`]/g,"'").trim();
+$$('.ex').forEach(ex=>{if(!ex.querySelector('[data-a]'))return;const r=document.createElement('div');r.className='chkrow';r.innerHTML='<button class="chk">Check</button><span class="score"></span>';ex.appendChild(r);r.firstChild.onclick=()=>{S.chk[ex.dataset.ex]=1;check(ex);save()}});
+function check(ex){let ok=0,n=0;$$('[data-a]',ex).forEach(el=>{n++;const v=el.classList.contains('mc')?S.a[el.dataset.k]:el.value;const good=norm(el.dataset.a)===norm(v);el.classList.toggle('ok',good);el.classList.toggle('bad',!good);if(good)ok++});$('.score',ex).textContent=`${ok} / ${n}`+(ok===n?' 🎉':'')}
+/* ---- inputs ---- */
+function paintMc(el){$$('button',el).forEach(b=>b.classList.toggle('sel',S.a[el.dataset.k]===b.dataset.v))}
+$$('.mc').forEach(el=>el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.a[el.dataset.k]=b.dataset.v;paintMc(el);el.classList.remove('ok','bad');save()}));
+document.addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;S.a[k]=e.target.type==='checkbox'?e.target.checked:e.target.value;e.target.classList.remove('ok','bad');wc();save()});
+function fill(){$$('[data-k]').forEach(el=>{const v=S.a[el.dataset.k];if(el.classList.contains('mc'))paintMc(el);else if(el.type==='checkbox')el.checked=!!v;else if(v!=null)el.value=v});
+ $$('.ex').forEach(ex=>{if(S.chk[ex.dataset.ex])check(ex)});paintC();wc();tick()}
+/* ---- timers ---- */
+let run=null,startAt=0;
+const el0=k=>(S.time[k]||0)+(run===k?(Date.now()-startAt)/1000:0);
+const fmt=s=>{s=Math.round(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const rang={};let actx=null;
+$$('[data-sec]').forEach(sec=>{const t=document.createElement('div');t.className='timer';t.innerHTML=`<span class="tm"></span><button class="go" aria-label="Start or pause">▶</button><button class="rs" aria-label="Reset">↺</button>`;$('.hd',sec).appendChild(t);const b=document.createElement('div');b.className='bar';b.innerHTML='<i></i>';$('.hd',sec).after(b);
+ $('.go',t).onclick=()=>{unlockAudio();const k=sec.dataset.sec;if(run===k)stop();else{stop();run=k;startAt=Date.now()}tick();save()};
+ $('.rs',t).onclick=()=>{const k=sec.dataset.sec;if(run===k)run=null;S.time[k]=0;delete rang[k];tick();save()};
+ const d=document.createElement('button');d.className='done';$('.hd',sec).appendChild(d);d.onclick=()=>{const k=sec.dataset.sec;if(S.done[k])delete S.done[k];else{S.done[k]=1;if(run===k)stop()}tick();save()}});
+function stop(){if(run){S.time[run]=el0(run);run=null}}
+function tick(){const secs=$$('[data-sec]');let tp=0,ta=0;secs.forEach(sec=>{const k=sec.dataset.sec,m=+sec.dataset.min,s=el0(k),t=$('.timer',sec);t.classList.toggle('run',run===k);t.classList.toggle('over',s>m*60);$('.tm',t).textContent=`${fmt(s)} / ${m}:00`;$('.go',t).textContent=run===k?'❚❚':'▶';const b=$('.bar',sec);b.classList.toggle('over',s>m*60);b.firstChild.style.width=Math.min(100,s/(m*6))+'%';
+ const on=!!S.done[k];sec.classList.toggle('isdone',on);$('.done',sec).textContent=on?'✓ Completed':'Mark as completed'});
+ $('#cnt').textContent=`${secs.filter(x=>S.done[x.dataset.sec]).length}/${secs.length} activities completed`;
+ $('#times').innerHTML='<tr><th>Activity</th><th>Planned</th><th>Actual</th></tr>'+secs.map(s=>{const a=el0(s.dataset.sec);tp+=+s.dataset.min;ta+=a;return `<tr><td>${s.dataset.t}</td><td>${s.dataset.min}:00</td><td>${a?fmt(a):'–'}</td></tr>`}).join('')+`<tr><th>Total</th><th>${tp}:00</th><th>${ta?fmt(ta):'–'}</th></tr>`}
+function unlockAudio(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume()}catch(e){}}
+function beep(){if(!actx)return;try{[0,.35,.7,1.4,1.75,2.1].forEach(d=>{const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=880;g.gain.setValueAtTime(.0001,actx.currentTime+d);g.gain.exponentialRampToValueAtTime(.3,actx.currentTime+d+.02);g.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+d+.25);o.connect(g).connect(actx.destination);o.start(actx.currentTime+d);o.stop(actx.currentTime+d+.3)})}catch(e){}}
+function alarm(sec){rang[sec.dataset.sec]=1;$('#alarmTxt').textContent=`⏰ Time’s up: ${sec.dataset.t} (${sec.dataset.min} min)`;$('#alarm').hidden=false;beep();try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}}
+$('#alarmOk').onclick=()=>{$('#alarm').hidden=true};
+setInterval(()=>{if(!run)return;tick();const sec=$(`[data-sec="${run}"]`);if(!rang[run]&&el0(run)>=sec.dataset.min*60)alarm(sec)},1000);
+setInterval(()=>{if(run){S.time[run]=el0(run);startAt=Date.now();save()}},15000);
+/* ---- nav + panel ---- */
+$('#chips').innerHTML=$$('[data-sec]').map(s=>`<a href="#${s.dataset.sec}" data-go="${s.dataset.sec}">${s.querySelector('.num').textContent} ${s.dataset.t}</a>`).join('');
+$$('[data-sec]').forEach(s=>s.id=s.dataset.sec);
+$('#chips').onclick=e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();$('#'+a.dataset.go).scrollIntoView({behavior:'smooth',block:'start'})};
+const secs=$$('[data-sec]');const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)$$('#chips a').forEach(a=>a.classList.toggle('cur',a.dataset.go===en.target.dataset.sec))})},{rootMargin:'-30% 0px -60% 0px'});secs.forEach(s=>io.observe(s));
+secs.forEach(s=>s.style.scrollMarginTop='150px');
+const setDock=on=>{document.body.classList.toggle('dock',on);$('#pbtn').textContent=on?'✕ Hide counters':'🎛️ Counters'};
+setDock(innerWidth>=1100);$('#pbtn').onclick=()=>setDock(!document.body.classList.contains('dock'));
+/* ---- saving ---- */
+let ref=null,timer=null;const st=$('#save');
+function save(){clearTimeout(timer);st.textContent='Saving…';timer=setTimeout(async()=>{const snap=JSON.parse(JSON.stringify(S));for(const k in snap.time)snap.time[k]=el0(k);snap.ts=S.ts=Date.now();try{localStorage.setItem('s1teacher',JSON.stringify(snap))}catch(e){}
+ if(ref){try{await ref.set(snap);st.textContent='Saved ✓'}catch(e){st.textContent='Saved on this device only'}}else st.textContent='Saved on this device'},700)}
+const base=()=>({a:{},chk:{},time:{},done:{},cnt:{},turns:[],hist:[],ts:0});
+try{const l=JSON.parse(localStorage.getItem('s1teacher')||'null');if(l)S=Object.assign(base(),l)}catch(e){}
+fill();
+$$('[data-sec]').forEach(sec=>{if(el0(sec.dataset.sec)>=sec.dataset.min*60)rang[sec.dataset.sec]=1});
+(async()=>{try{const db=await window.claude?.use?.('db');if(!db)return;ref=db.doc('progress/speaking1_teacher');const d=await ref.get();if(d.exists){const v=d.data();if((v.ts||0)>(S.ts||0)){S=Object.assign(base(),v);fill()}}st.textContent='Saved ✓'}catch(e){}})();
+}
+</script>
+
+</html>
